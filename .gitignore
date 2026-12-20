@@ -5,3 +5,4 @@ smogcast
 stream
 *.csv
 *.bin
+!data/*.csv

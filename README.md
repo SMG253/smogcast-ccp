@@ -37,7 +37,37 @@ per ensemble member, and a time-varying crop-burning inflow at the eastern bound
 ### Other files
 - `phase1/stream.c` — memory-bandwidth probe used in A1.4
   (`gcc -O3 -march=native -fopenmp phase1/stream.c -o stream; OMP_NUM_THREADS=4 ./stream 100000000 10`)
+- `phase1/export_dataset.cpp` — exports the synthetic input dataset as CSV (see Dataset)
 - `phase1/m16.log` — five timed runs of tier M with 16 members
+
+## Dataset (`data/`)
+The model has no external input files: `smogcast.cpp` generates a deterministic synthetic
+dataset (fixed seeds) each time it runs. For inspection in Excel, the tier S (1 km, 120 × 120)
+inputs are exported as CSV in `data/`. They were written by `phase1/export_dataset.cpp`, which
+`#include`s `smogcast.cpp` and calls its own generator functions, so every value is bit-for-bit what
+the simulation uses (checked by re-reading all 734,400 rows; 0 mismatches).
+
+| File | Rows | Columns |
+|------|------|---------|
+| `emissions_S.csv` | 14,400 | cell_i, cell_j, x_km, y_km, emission_ug_m3_s (traffic, 2 road corridors, 40 kilns) |
+| `population_S.csv` | 14,400 | cell_i, cell_j, x_km, y_km, population_per_km2 |
+| `districts_S.csv` | 14,400 | cell_i, cell_j, x_km, y_km, district (1–9) |
+| `winds_S_member0.csv` | 691,200 | member, hour (1–48), cell_i, cell_j, u_m_s, v_m_s |
+| `boundary_inflow_S.csv` | 5,760 | hour_start (0–47), cell_j, y_km, inflow_ug_m3 (eastern-boundary crop-burning inflow) |
+| `stats_S_1.csv` | 432 | sample output: member, hour, district, mean, max, popexp, cnt150, cnt250 |
+| `hotspots_S_1.csv` | 960 | sample output: member, hour, rank, cell_i, cell_j, value |
+
+`cell_i` runs west→east and `cell_j` south→north (0-based); x_km, y_km are cell centres. Winds are
+exported for ensemble member 0 only, so the file stays under Excel's 1,048,576-row limit; other
+members differ only by a deterministic perturbation and can be exported with
+`./export_dataset S <member> data`. The inflow varies continuously within each hour; the file
+gives its value at the start of each hour. The two sample outputs come from `./smogcast S 1 data`.
+
+Regenerate:
+```
+g++ -O3 -march=native -ffp-contract=off -std=c++17 phase1/export_dataset.cpp -o export_dataset
+./export_dataset S 0 data
+```
 
 ## Team and contributions
 See `CONTRIBUTIONS.md`.
