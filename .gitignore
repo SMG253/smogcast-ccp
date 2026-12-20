@@ -1,0 +1,7 @@
+out/
+*.exe
+*.o
+smogcast
+stream
+*.csv
+*.bin

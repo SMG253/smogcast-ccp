@@ -1,0 +1,5 @@
+updates=1.9287e+10 total=39.153 s  input=4.360 stencil=33.966 reduce=0.781 output=0.033 stencil_rate=5.6784e+08 upd/s  ns_per_update=1.761 checksum=4.608600510977948e+08 
+updates=1.9287e+10 total=40.263 s  input=4.682 stencil=34.746 reduce=0.789 output=0.034 stencil_rate=5.5510e+08 upd/s  ns_per_update=1.801 checksum=4.608600510977948e+08 
+updates=1.9287e+10 total=36.025 s  input=3.896 stencil=31.350 reduce=0.731 output=0.036 stencil_rate=6.1522e+08 upd/s  ns_per_update=1.625 checksum=4.608600510977948e+08 
+updates=1.9287e+10 total=34.969 s  input=3.766 stencil=30.468 reduce=0.690 output=0.033 stencil_rate=6.3303e+08 upd/s  ns_per_update=1.580 checksum=4.608600510977948e+08 
+updates=1.9287e+10 total=34.282 s  input=3.573 stencil=29.964 reduce=0.702 output=0.034 stencil_rate=6.4368e+08 upd/s  ns_per_update=1.554 checksum=4.608600510977948e+08 
